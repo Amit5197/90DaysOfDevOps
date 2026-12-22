@@ -7,16 +7,6 @@ You will clone the observability-for-devops reference repo, spin up the complete
 
 ---
 
-## Expected Output
-- The full observability stack running from the reference repository
-- All Prometheus targets UP and healthy
-- Grafana showing metrics dashboards and log panels from a single interface
-- Traces flowing through the OTEL Collector
-- A unified "Production Overview" dashboard in Grafana
-- A markdown file: `day-77-observability-project.md`
-
----
-
 ## Challenge Tasks
 
 ### Task 1: Clone and Launch the Reference Stack
