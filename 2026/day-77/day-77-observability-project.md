@@ -238,7 +238,11 @@ docker logs otel-collector 2>&1 | grep -A 20 "GET /api/notes"
 
 You should see both spans with their attributes, the parent-child relationship, and timing data.
 
+<img width="1017" height="383" alt="image" src="https://github.com/user-attachments/assets/0347673c-1d49-4ab5-b1bc-d27f2e2d5949" />
+
 Compare `otel-collector/otel-collector-config.yml` from the reference repo with yours from Day 76.
+
+- In ```otel-collector-config.yml```, the reference repo had verbosity set to ```basic```, which was changed to ```detailed``` to achieve the desired result. In my Day 76 config, ```verbosity``` was already set to ```detailed```.
 
 ---
 
@@ -283,6 +287,8 @@ Save the dashboard as "Production Overview -- Observability Stack".
 
 Set the dashboard time range to "Last 30 minutes" and enable auto-refresh (every 10s).
 
+<img width="1907" height="953" alt="image" src="https://github.com/user-attachments/assets/297d0d46-b251-4ba0-be87-c0e0d05c45f0" />
+
 ---
 
 ### Task 6: Compare Your Stack with the Reference and Document
@@ -319,6 +325,15 @@ Now compare what you built over days 73-76 with the reference repository.
 
 3. How does this stack compare to managed solutions like Datadog, New Relic, or AWS CloudWatch?
 
+      | My Stack           | Managed Solutions     |
+      | ------------------ | --------------------- |
+      | Complex setup      | Easy setup            |
+      | Cheaper at scale   | Expensive at scale    |
+      | Full control       | Limited control       |
+      | Self-managed       | Fully managed         |
+      | Flexible           | All-in-one            |
+
+   
 **Clean up when done:**
 ```bash
 docker compose down -v
@@ -326,41 +341,23 @@ docker compose down -v
 
 The `-v` flag removes named volumes (Prometheus data, Grafana data, Loki data). Only use this if you are done exploring.
 
----
+<img width="825" height="391" alt="image" src="https://github.com/user-attachments/assets/bb20b02d-f8b0-40c8-a504-e8ed7a248883" />
 
-## Hints
-- If a service fails to start, check logs: `docker compose logs <service-name>`
-- The reference repo uses a shared `monitoring` network -- all services can communicate by container name
-- `restart: unless-stopped` ensures containers come back after a Docker daemon restart
-- Grafana dashboard JSON can be exported (Share > Export) and saved as code for dashboard-as-code workflows
-- If Grafana shows "No data" for Loki panels, make sure you generated traffic first (`curl` the notes app) and check the time range
-- The notes-app is a Django REST API -- browse `http://localhost:8000/api/` for the API endpoints
-- Reference repo: https://github.com/LondheShubham153/observability-for-devops
-
----
-
-## Documentation
-Create `day-77-observability-project.md` with:
 - Architecture diagram showing all 8 services and their data flows (metrics, logs, traces)
-- Screenshot of Prometheus Targets with all jobs UP
-- Screenshot of Grafana Explore showing logs from Loki
-- Screenshot of your "Production Overview" dashboard
-- Screenshot of OTEL trace in collector debug output
-- Comparison table: your configs vs reference repo configs
-- What you would add for production readiness
-- Key takeaways from the 5-day observability block
-- All config files: `docker-compose.yml`, `prometheus.yml`, `loki-config.yml`, `promtail-config.yml`, `otel-collector-config.yml`
+
+<img width="1344" height="756" alt="image" src="https://github.com/user-attachments/assets/e82b6d74-a353-4059-ac6a-1f429d12bcbb" />
+
+**Key takeaways from the 5-day observability block**
+
+Observability is essential to understand what is happening in your system, where it is happening, and why.
+
+`Three pillars:`
+
+* **Metrics:** Tell you *what is happening*. They show system health like node and container performance (using tools like OTEL).
+* **Logs:** Help you understand *why something happened*. They record detailed events from Docker, collected via Promtail, stored in Loki, and viewed in Grafana.
+* **Traces:** Show *where a request goes*. Using OTEL Collector and OTLP spans, you can follow a request across different services.
 
 ---
-
-## Submission
-1. Add `day-77-observability-project.md` to `2026/day-77/`
-2. Commit and push to your fork
-
----
-
-## Learn in Public
-Share on LinkedIn: "Completed the observability block -- 5 days from zero to a full production-style monitoring stack. Prometheus for metrics, Grafana for visualization, Loki and Promtail for logs, OpenTelemetry Collector for traces, Node Exporter and cAdvisor for infrastructure monitoring, plus alerting rules that fire when things go wrong. All running in Docker Compose, all wired into a single unified dashboard. This is what production observability looks like."
 
 `#90DaysOfDevOps` `#DevOpsKaJosh` `#TrainWithShubham`
 
