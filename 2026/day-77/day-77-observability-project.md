@@ -135,26 +135,40 @@ Open Grafana (`http://localhost:3000`) and go to Explore:
 # All container logs
 {job="docker"}
 
+<img width="1778" height="895" alt="image" src="https://github.com/user-attachments/assets/dafe690d-3e61-4481-94b8-9e4a23a98fec" />
+
 # Only notes-app logs
 {container_name="notes-app"}
+
+<img width="1791" height="892" alt="image" src="https://github.com/user-attachments/assets/43487b0c-9b5d-47a6-b933-051758b9cae3" />
 
 # Errors across all containers
 {job="docker"} |= "error"
 
+<img width="1752" height="896" alt="image" src="https://github.com/user-attachments/assets/5e8c7f05-b43e-480a-a75d-fb1a40d94c64" />
+
 # HTTP request logs from the app
 {container_name="notes-app"} |= "GET"
+
+<img width="1698" height="968" alt="image" src="https://github.com/user-attachments/assets/2e249b07-5f12-4f3c-a1c0-5c704b78d63e" />
 
 # Rate of log lines per container
 sum by (container_name) (rate({job="docker"}[5m]))
 ```
+
+<img width="1687" height="939" alt="image" src="https://github.com/user-attachments/assets/11558ae2-a6b3-40ca-9914-44f9fce4106d" />
 
 Check Promtail's targets to see which log files it is watching:
 ```bash
 curl -s http://localhost:9080/targets | head -30
 ```
 
+<img width="1843" height="538" alt="image" src="https://github.com/user-attachments/assets/eb3dbb48-b5bd-4b99-a61c-76b40bb956a6" />
+
 Compare `promtail/promtail-config.yml` from the reference repo with yours from Day 75.
 
+- I replaced ```static_configs``` with ```docker_sd_configs``` to collect container-specific labels.
+  
 ---
 
 ### Task 4: Validate the Traces Pipeline
