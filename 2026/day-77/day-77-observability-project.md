@@ -40,6 +40,8 @@ observability-for-devops/
   notes-app/                            # Sample Django + React application
 ```
 
+<img width="737" height="1093" alt="image" src="https://github.com/user-attachments/assets/6b327127-a688-43b3-8fd8-c69992e83ca6" />
+
 Launch the entire stack:
 ```bash
 docker compose up -d
@@ -49,6 +51,8 @@ Wait for all containers to start:
 ```bash
 docker compose ps
 ```
+
+<img width="1716" height="237" alt="image" src="https://github.com/user-attachments/assets/b69b0010-c4d0-4964-b521-388ab3fa65a7" />
 
 All 8 services should show as running:
 
@@ -75,25 +79,40 @@ Confirm Prometheus is scraping all targets:
    - `docker` / `cadvisor` (container metrics)
    - `otel-collector` (OTLP metrics)
 
+<img width="1919" height="909" alt="image" src="https://github.com/user-attachments/assets/b1735c4a-5014-4515-a7d0-6d844378913d" />
+
 Run these validation queries:
 ```promql
 # All targets are healthy
 up
 
+<img width="1919" height="497" alt="image" src="https://github.com/user-attachments/assets/b19152e2-39bb-479d-8952-478f2da8da78" />
+
 # Host CPU usage
 100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)
+
+<img width="1919" height="421" alt="image" src="https://github.com/user-attachments/assets/8c35c8d3-fcfa-4e97-a429-ed8ac8336766" />
 
 # Memory usage
 (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) * 100
 
+<img width="1914" height="379" alt="image" src="https://github.com/user-attachments/assets/d6689507-28c1-47a1-a3d7-646262cf4544" />
+
 # Container CPU per container
 rate(container_cpu_usage_seconds_total{name!=""}[5m]) * 100
+
+<img width="1891" height="996" alt="image" src="https://github.com/user-attachments/assets/63f063c3-3312-4251-8d5c-a034c4cbe807" />
 
 # Top 3 memory-hungry containers
 topk(3, container_memory_usage_bytes{name!=""})
 ```
 
+<img width="1904" height="491" alt="image" src="https://github.com/user-attachments/assets/05495a22-5fa2-49f8-b885-c2b749307ed4" />
+
 Compare the `prometheus.yml` from the reference repo with the one you built over days 73-76. Note the scrape jobs and intervals.
+
+- `Global settings:` scrape_interval and evaluation_interval are set to 15s in both
+- `Scrape jobs:` Both include the same jobs — `prometheus`, `docker (cAdvisor)`, `node-exporter`, and `otel-collector`
 
 ---
 
